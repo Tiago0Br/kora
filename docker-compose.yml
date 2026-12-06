@@ -1,0 +1,75 @@
+services:
+  # 1. PHP-FPM — Executa o código Laravel
+  app:
+    build:
+      context: ./docker/php
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    container_name: kora-app
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - kora-network
+
+  # 2. Nginx — Reverse proxy, serve a API
+  nginx:
+    image: nginx:alpine
+    container_name: kora-nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./backend:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - kora-network
+
+  # 3. MySQL — Banco de dados
+  mysql:
+    image: mysql:8.4
+    container_name: kora-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: kora
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_USER: kora_user
+      MYSQL_PASSWORD: kora_pass
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - kora-network
+
+  # 4. Frontend — React dev server (Vite)
+  frontend:
+    image: node:22-alpine
+    container_name: kora-frontend
+    working_dir: /app
+    environment:
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+    command: sh -c "corepack enable && pnpm install && pnpm dev --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - nginx
+    networks:
+      - kora-network
+
+volumes:
+  mysql-data:
+
+networks:
+  kora-network:
+    driver: bridge

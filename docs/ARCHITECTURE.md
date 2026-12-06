@@ -46,7 +46,7 @@ O Kora centraliza a gestão de projetos e tarefas em um só lugar, oferecendo:
 
 | Camada | Tecnologia | Versão Recomendada |
 |---|---|---|
-| **Backend** | Laravel (API REST) | 12.x |
+| **Backend** | Laravel (API REST) | 13.x |
 | **Frontend** | React | 19.x |
 | **Banco de Dados** | MySQL | 8.4 |
 | **Infraestrutura** | Docker + Docker Compose | Latest |
@@ -84,7 +84,7 @@ O Kora centraliza a gestão de projetos e tarefas em um só lugar, oferecendo:
 | Necessidade | Tecnologia | Justificativa |
 |---|---|---|
 | **Servidor Web** | **Nginx** | Reverse proxy para o backend Laravel e server para servir o frontend em produção (no dev, o Vite cuida disso). |
-| **PHP Runtime** | **PHP 8.4 + PHP-FPM** | Versão estável mais recente. FPM é o padrão para servir Laravel via Nginx. |
+| **PHP Runtime** | **PHP 8.5 + PHP-FPM** | Versão estável mais recente. FPM é o padrão para servir Laravel via Nginx. |
 | **Gerenciamento de Dependências PHP** | **Composer** | Padrão do ecossistema PHP. |
 | **Gerenciamento de Dependências JS** | **pnpm** | Mais rápido e eficiente em disco que npm/yarn. Hardlinks em vez de cópias. |
 
@@ -129,7 +129,7 @@ kora/
 │   ├── nginx/
 │   │   └── default.conf       # Config do Nginx (proxy reverso)
 │   └── php/
-│       └── Dockerfile         # PHP 8.4 + extensões
+│       └── Dockerfile         # PHP 8.5 + extensões
 │
 ├── backend/                   # Projeto Laravel (API)
 │   ├── app/

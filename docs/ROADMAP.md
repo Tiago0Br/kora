@@ -45,15 +45,15 @@ gantt
 
 ### Backend
 
-- [ ] Criar `docker-compose.yml` com containers: PHP-FPM, Nginx, MySQL, Frontend
-- [ ] Criar `Dockerfile` para PHP 8.4 com extensões necessárias (pdo_mysql, mbstring, etc.)
-- [ ] Configurar `Nginx` como reverse proxy para PHP-FPM
-- [ ] Instalar Laravel 12 dentro de `backend/`
-- [ ] Configurar `.env` com conexão ao MySQL containerizado
-- [ ] Rodar `php artisan migrate` com sucesso via container
-- [ ] Instalar e configurar **Sanctum**
-- [ ] Instalar e configurar **Pest PHP** para testes
-- [ ] Instalar e configurar **Scramble** para documentação da API
+- [X] Criar `docker-compose.yml` com containers: PHP-FPM, Nginx, MySQL, Frontend
+- [X] Criar `Dockerfile` para PHP 8.5 com extensões necessárias (pdo_mysql, mbstring, etc.)
+- [X] Configurar `Nginx` como reverse proxy para PHP-FPM
+- [X] Instalar Laravel 13 dentro de `backend/`
+- [X] Configurar `.env` com conexão ao MySQL containerizado
+- [X] Rodar `php artisan migrate` com sucesso via container
+- [X] Instalar e configurar **Sanctum**
+- [X] Instalar e configurar **Pest PHP** para testes
+- [X] Instalar e configurar **Scramble** para documentação da API
 
 ### Frontend
 

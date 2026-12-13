@@ -57,10 +57,10 @@ gantt
 
 ### Frontend
 
-- [ ] Criar projeto React com Vite + TypeScript dentro de `frontend/`
-- [ ] Instalar dependências base: Styled Components, Ant Design, Lucide React, React Router v7, TanStack Query, Zustand, Axios
-- [ ] Configurar Axios com `baseURL` apontando para `http://localhost:8000/api/v1`
-- [ ] Criar página de teste "Hello Kora" para validar o setup
+- [X] Criar projeto React com Vite + TypeScript dentro de `frontend/`
+- [X] Instalar dependências base: Styled Components, Ant Design, Lucide React, React Router v7, TanStack Query, Zustand, Axios
+- [X] Configurar Axios com `baseURL` apontando para `http://localhost:8000/api/v1`
+- [X] Criar página de teste "Hello Kora" para validar o setup
 
 ### Critérios de Conclusão
 

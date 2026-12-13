@@ -62,6 +62,7 @@ services:
       - "5173:5173"
     volumes:
       - ./frontend:/app
+      - frontend-node-modules:/app/node_modules
     depends_on:
       - nginx
     networks:
@@ -69,6 +70,7 @@ services:
 
 volumes:
   mysql-data:
+  frontend-node-modules:
 
 networks:
   kora-network:

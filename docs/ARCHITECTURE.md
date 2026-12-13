@@ -71,12 +71,12 @@ O Kora centraliza a gestão de projetos e tarefas em um só lugar, oferecendo:
 | **Roteamento** | **React Router v7** | Roteamento client-side declarativo e maduro. Suporte a layouts aninhados, loaders e proteção de rotas. |
 | **Gerenciamento de Estado do Servidor** | **TanStack Query (React Query)** | Gerencia cache, revalidação, loading/error states de dados vindos da API. Elimina a necessidade de um estado global complexo para dados do servidor. |
 | **Gerenciamento de Estado Local/Global** | **Zustand** | Leve (~1KB), simples e sem boilerplate. Para estado de UI que não vem da API (ex: sidebar aberta/fechada, modais, tema). O Redux seria excessivo para este escopo. |
-| **Estilização** | **Tailwind CSS v4** | Utility-first, produtivo e altamente customizável. Elimina a necessidade de nomear classes CSS e gera apenas o CSS utilizado em produção. |
-| **Biblioteca de Componentes** | **shadcn/ui** | Coleção de componentes acessíveis, não-opinativos, copy-paste. Baseado em Radix UI + Tailwind. Você é dono do código dos componentes — sem dependência de pacote externo. |
-| **Formulários** | **React Hook Form + Zod** | React Hook Form para gerenciamento performático de forms. Zod para validação de schemas com inferência TypeScript nativa. |
+| **Estilização** | **Styled Components (v6)** | CSS-in-JS com escopo por componente, `ThemeProvider`, `createGlobalStyle` e suporte nativo a TypeScript. Ideal para layout, composição e estilos customizados com *transient props*. |
+| **Biblioteca de Componentes** | **Ant Design (v6)** | Biblioteca completa de componentes de UI para React com sistema de design tokens via `ConfigProvider` e suporte nativo ao React 19. |
+| **Formulários** | **React Hook Form + Zod** | React Hook Form para gerenciamento performático de forms (integrado aos inputs do Ant Design via `Controller`). Zod para validação de schemas com inferência TypeScript nativa. |
 | **Drag & Drop (Kanban)** | **@dnd-kit** | Biblioteca moderna de drag-and-drop para React. Leve, acessível e com suporte a sortable lists — ideal para o Kanban Board. |
 | **Cliente HTTP** | **Axios** | Cliente HTTP popular e robusto, com interceptors, cancelamento e tipagem. Será encapsulado em um módulo `api/` para centralizar headers e tratamento de erros. |
-| **Ícones** | **Lucide React** | Conjunto de ícones consistente, leve e tree-shakeable. É o padrão usado pelo shadcn/ui. |
+| **Ícones** | **Lucide React** | Conjunto de ícones consistente, leve e tree-shakeable, com excelente integração em projetos React + TypeScript. |
 | **Testes** | **Vitest + React Testing Library** | Vitest é compatível com Vite e rápido. React Testing Library promove testes que simulam o comportamento do usuário, não detalhes de implementação. |
 
 ### 2.4 Tecnologias Complementares — Infraestrutura e DevOps
@@ -154,8 +154,7 @@ kora/
 ├── frontend/                  # Projeto React (SPA)
 │   ├── src/
 │   │   ├── api/               # Módulo Axios (client HTTP configurado)
-│   │   ├── components/        # Componentes reutilizáveis (shadcn/ui)
-│   │   │   └── ui/            # Componentes base do shadcn
+│   │   ├── components/        # Componentes reutilizáveis (incluindo wrappers do Ant Design)
 │   │   ├── features/          # Módulos por domínio
 │   │   │   ├── auth/          #   Login, Register, hooks, api
 │   │   │   ├── workspaces/    #   CRUD de workspaces
@@ -163,9 +162,10 @@ kora/
 │   │   │   └── issues/        #   CRUD de tarefas + Kanban
 │   │   ├── hooks/             # Hooks globais reutilizáveis
 │   │   ├── layouts/           # Layouts da aplicação
-│   │   ├── lib/               # Utilitários (cn, formatters, etc.)
+│   │   ├── lib/               # Utilitários (formatters, helpers, etc.)
 │   │   ├── pages/             # Páginas (mapeadas às rotas)
 │   │   ├── stores/            # Zustand stores (estado de UI)
+│   │   ├── styles/            # Tema compartilhado (Ant Design + Styled Components) e GlobalStyle
 │   │   └── types/             # Tipos TypeScript globais
 │   └── tests/
 │
